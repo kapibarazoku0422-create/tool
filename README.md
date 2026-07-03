@@ -6,9 +6,6 @@
 
 | サービス | 内容 |
 |---|---|
-| ⚡ NEON SNAKE | ネオン風スネークゲーム（ハイスコア保存） |
-| 🤖 AIコーナー | Groq AIチャット（要 GROQ_API_KEY） |
-| ⚡ コードエディタ | HTML/CSS/JS ライブプレビュー |
 | 🔑 パスワード生成 | 長さ・記号など指定可 |
 | 📱 QRコード生成 | URL・テキストからQR作成 |
 | 🔤 文字数カウンター | 文字数・行数・単語数 |
@@ -39,8 +36,6 @@ npm start
 1. このフォルダをGitHubにpush
 2. [Render](https://dashboard.render.com) で **New > Blueprint** を選び、リポジトリを接続
    （`render.yaml` が自動で読み込まれます）
-3. AIコーナーを使う場合は Environment に `GROQ_API_KEY` を追加
-   （[console.groq.com](https://console.groq.com) で無料取得）
 
 Blueprintを使わない場合は **New > Web Service** で:
 - Build Command: `npm install`
