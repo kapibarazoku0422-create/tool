@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BENRI BOX - 便利サービス詰め合わせ</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>⚡</text></svg>">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>⚡ BENRI BOX</h1>
+    <p>便利なサービスをいーーーーーっぱい詰め合わせ</p>
+  </header>
+
+  <!-- ゲーム -->
+  <div class="card" id="card-game">
+    <div class="card-head">
+      <div class="card-icon">⚡</div>
+      <div class="card-title" style="color:var(--cyan)">NEON SNAKE</div>
+      <span class="badge pink">ミニゲーム</span>
+      <div class="card-hint">クリックで開く</div>
+    </div>
+    <div class="card-body">
+      <p class="desc">矢印キー / WASD / ボタンで操作。エサを食べてハイスコアを狙え！</p>
+      <div class="game-bar"><span class="score">SCORE: <b id="game-score">0</b></span><span class="hiscore">HI: <b id="game-hiscore">0</b></span></div>
+      <canvas id="game-canvas" width="400" height="400"></canvas>
+      <div class="game-pads">
+        <button data-dir="left">◀</button>
+        <button data-dir="up">▲</button>
+        <button data-dir="down">▼</button>
+        <button data-dir="right">▶</button>
+      </div>
+      <div class="row" style="justify-content:center;margin-top:10px"><button id="game-start">▶ スタート</button></div>
+    </div>
+  </div>
+
+  <!-- AIコーナー -->
+  <div class="card" id="card-ai">
+    <div class="card-head">
+      <div class="card-icon">🤖</div>
+      <div class="card-title">AIコーナー</div>
+      <span class="badge green">Groq</span>
+      <div class="card-hint">クリックで開く</div>
+    </div>
+    <div class="card-body">
+      <p class="desc">AIとチャット。サーバーに GROQ_API_KEY を設定すると使えます。</p>
+      <div class="chat-log" id="chat-log"></div>
+      <div class="row">
+        <input type="text" id="chat-input" placeholder="メッセージを入力...">
+        <button id="chat-send">送信</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- コードエディタ -->
+  <div class="card" id="card-editor">
+    <div class="card-head">
+      <div class="card-icon">⚡</div>
+      <div class="card-title">コードエディタ</div>
+      <span class="badge blue">CodeStudio</span>
+      <div class="card-hint">クリックで開く →</div>
+    </div>
+    <div class="card-body">
+      <p class="desc">HTML / CSS / JS を書いてその場でプレビュー。</p>
+      <div class="editor-tabs">
+        <button class="active" data-tab="html">HTML</button>
+        <button data-tab="css">CSS</button>
+        <button data-tab="js">JS</button>
+        <button class="ghost" id="editor-run" style="margin-left:auto">▶ 実行</button>
+      </div>
+      <div class="editor-pane">
+        <textarea id="editor-html" class="active" spellcheck="false"><h1>Hello!</h1>
+<p>ここにHTMLを書いてね</p></textarea>
+        <textarea id="editor-css" spellcheck="false">body { font-family: sans-serif; background: #f0f4ff; }
+h1 { color: #2563eb; }</textarea>
+        <textarea id="editor-js" spellcheck="false">console.log("Hello from CodeStudio!");</textarea>
+      </div>
+      <iframe id="editor-preview" sandbox="allow-scripts"></iframe>
+    </div>
+  </div>
+
+  <!-- パスワード生成 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon">🔑</div>
+      <div class="card-title">パスワード生成</div>
+      <span class="badge cyan">セキュリティ</span>
+      <div class="card-hint">クリックで開く</div>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <label class="opt">長さ <input type="number" id="pw-len" value="16" min="4" max="64" style="width:70px"></label>
+        <label class="opt"><input type="checkbox" id="pw-upper" checked> 大文字</label>
+        <label class="opt"><input type="checkbox" id="pw-num" checked> 数字</label>
+        <label class="opt"><input type="checkbox" id="pw-sym" checked> 記号</label>
+        <button id="pw-gen">生成</button>
+      </div>
+      <div class="result-box big" id="pw-out">ここに表示</div>
+      <div class="row" style="margin-top:10px"><button class="ghost" id="pw-copy">📋 コピー</button></div>
+    </div>
+  </div>
+
+  <!-- QRコード -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon">📱</div>
+      <div class="card-title">QRコード生成</div>
+      <span class="badge blue">ツール</span>
+      <div class="card-hint">クリックで開く</div>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <input type="text" id="qr-text" placeholder="URLやテキストを入力">
+        <button id="qr-gen">生成</button>
+      </div>
+      <div id="qr-out"></div>
+    </div>
+  </div>
+
+  <!-- 文字数カウント -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon">🔤</div>
+      <div class="card-title">文字数カウンター</div>
+      <span class="badge purple">テキスト</span>
+      <div class="card-hint">クリックで開く</div>
+    </div>
+    <div class="card-body">
+      <textarea id="count-text" placeholder="テキストを入力すると自動でカウント"></textarea>
+      <div class="result-box" id="count-out">文字数: 0 ／ 空白除く: 0 ／ 行数: 0 ／ 単語数: 0</div>
+    </div>
+  </div>
+
+  <!-- カラーツール -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon">🎨</div>
+      <div class="card-title">カラーツール</div>
+      <span class="badge pink">デザイン</span>
+      <div class="card-hint">クリックで開く</div>
+    </div>
+    <div class="card-body">
+      <div class="color-preview" id="color-preview" style="background:#35d6ff"></div>
+      <div class="row">
+        <input type="color" id="color-input" value="#35d6ff">
+        <div class="result-box grow" id="color-out" style="margin-top:0">HEX: #35d6ff ／ RGB: 53, 214, 255</div>
+      </div>
+      <p class="mini-note">相性のいい配色（クリックでコピー）:</p>
+      <div class="palette" id="color-palette"></div>
+    </div>
+  </div>
+
+  <!-- 電卓 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon">🧮</div>
+      <div class="card-title">電卓</div>
+      <span class="badge orange">ツール</span>
+      <div class="card-hint">クリックで開く</div>
+    </div>
+    <div class="card-body">
+      <div class="result-box" id="calc-display">0</div>
+      <div class="calc-grid" id="calc-grid">
+        <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button class="op" data-k="/">÷</button>
+        <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button class="op" data-k="*">×</button>
+        <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button class="op" data-k="-">−</button>
+        <button data-k="0">0</button><button data-k=".">.</button><button class="op" data-k="C">C</button><button class="op" data-k="+">＋</button>
+        <button class="op" data-k="back">⌫</button><button class="op" data-k="%">%</button><button class="eq" data-k="=">＝</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JSON整形 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon">📋</div>
+      <div class="card-title">JSON整形</div>
+      <span class="badge green">開発</span>
+      <div class="card-hint">クリックで開く</div>
+    </div>
+    <div class="card-body">
+      <textarea id="json-in" placeholder='{"hello":"world","num":[1,2,3]}'></textarea>
+      <div class="row" style="margin-top:10px">
+        <button id="json-fmt">整形</button>
+        <button class="ghost" id="json-min">圧縮</button>
+      </div>
+      <div class="result-box" id="json-out"></div>
+    </div>
+  </div>
+
+  <!-- Base64 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon">🔐</div>
+      <div class="card-title">Base64 変換</div>
+      <span class="badge cyan">開発</span>
+      <div class="card-hint">クリックで開く</div>
+    </div>
+    <div class="card-body">
+      <textarea id="b64-in" placeholder="テキストを入力"></textarea>
+      <div class="row" style="margin-top:10px">
+        <button id="b64-enc">エンコード</button>
+        <button class="ghost" id="b64-dec">デコード</button>
+      </div>
+      <div class="result-box" id="b64-out"></div>
+    </div>
+  </div>
+
+  <!-- ハッシュ -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon">#️⃣</div>
+      <div class="card-title">ハッシュ生成</div>
+      <span class="badge purple">セキュリティ</span>
+      <div class="card-hint">クリックで開く</div>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <input type="text" id="hash-in" placeholder="テキストを入力">
+        <select id="hash-algo" style="width:130px">
+          <option value="SHA-256">SHA-256</option>
+          <option value="SHA-1">SHA-1</option>
+          <option value="SHA-512">SHA-512</option>
+        </select>
+        <button id="hash-gen">生成</button>
+      </div>
+      <div class="result-box" id="hash-out"></div>
+    </div>
+  </div>
+
+  <!-- タイマー -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon">⏱️</div>
+      <div class="card-title">タイマー & ポモドーロ</div>
+      <span class="badge orange">時間</span>
+      <div class="card-hint">クリックで開く</div>
+    </div>
+    <div class="card-body">
+      <div class="timer-display" id="timer-display">25:00</div>
+      <div class="row" style="justify-content:center">
+        <button class="ghost" data-min="5">5分</button>
+        <button class="ghost" data-min="10">10分</button>
+        <button class="ghost" data-min="25">25分</button>
+        <button class="ghost" data-min="60">60分</button>
+      </div>
+      <div class="row" style="justify-content:center;margin-top:10px">
+        <button id="timer-start">▶ スタート</button>
+        <button class="ghost" id="timer-stop">⏸ 停止</button>
+        <button class="ghost" id="timer-reset">↺ リセット</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- メモ帳 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon">📝</div>
+      <div class="card-title">メモ帳</div>
+      <span class="badge blue">保存される</span>
+      <div class="card-hint">クリックで開く</div>
+    </div>
+    <div class="card-body">
+      <p class="desc">自動保存されます（このブラウザ内に保存）。</p>
+      <textarea id="memo-text" style="min-height:160px" placeholder="ここにメモを書くと自動保存..."></textarea>
+      <div class="mini-note" id="memo-status"></div>
+    </div>
+  </div>
+
+  <!-- TODO -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon">✅</div>
+      <div class="card-title">TODOリスト</div>
+      <span class="badge green">保存される</span>
+      <div class="card-hint">クリックで開く</div>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <input type="text" id="todo-input" placeholder="やることを入力してEnter">
+        <button id="todo-add">追加</button>
+      </div>
+      <ul class="todo-list" id="todo-list"></ul>
+    </div>
+  </div>
+
+  <!-- ルーレット -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon">🎲</div>
+      <div class="card-title">ルーレット抽選</div>
+      <span class="badge pink">ランダム</span>
+      <div class="card-hint">クリックで開く</div>
+    </div>
+    <div class="card-body">
+      <p class="desc">候補を改行区切りで入力して抽選！</p>
+      <textarea id="roulette-in" placeholder="ラーメン&#10;カレー&#10;寿司&#10;焼肉"></textarea>
+      <div class="row" style="justify-content:center;margin-top:10px"><button id="roulette-spin">🎲 抽選スタート</button></div>
+      <div class="roulette-result" id="roulette-out"></div>
+    </div>
+  </div>
+
+  <!-- 単位変換 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon">📏</div>
+      <div class="card-title">単位変換</div>
+      <span class="badge cyan">ツール</span>
+      <div class="card-hint">クリックで開く</div>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <select id="unit-cat" style="width:140px">
+          <option value="length">長さ</option>
+          <option value="weight">重さ</option>
+          <option value="temp">温度</option>
+          <option value="data">データ量</option>
+        </select>
+        <input type="number" id="unit-val" value="1" style="width:120px">
+        <select id="unit-from" style="width:110px"></select>
+        <span style="color:var(--muted)">→</span>
+        <select id="unit-to" style="width:110px"></select>
+      </div>
+      <div class="result-box big" id="unit-out"></div>
+    </div>
+  </div>
+
+  <!-- 世界時計 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon">🕐</div>
+      <div class="card-title">世界時計</div>
+      <span class="badge blue">時間</span>
+      <div class="card-hint">クリックで開く</div>
+    </div>
+    <div class="card-body">
+      <div class="clock-grid" id="clock-grid"></div>
+    </div>
+  </div>
+
+  <!-- Markdown -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon">📄</div>
+      <div class="card-title">Markdownプレビュー</div>
+      <span class="badge purple">テキスト</span>
+      <div class="card-hint">クリックで開く</div>
+    </div>
+    <div class="card-body">
+      <textarea id="md-in" placeholder="# 見出し&#10;**太字** と *斜体*&#10;- リスト&#10;`コード`"></textarea>
+      <div class="md-preview" id="md-out"></div>
+    </div>
+  </div>
+
+  <!-- IP確認 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon">🌐</div>
+      <div class="card-title">IPアドレス確認</div>
+      <span class="badge orange">ネットワーク</span>
+      <div class="card-hint">クリックで開く</div>
+    </div>
+    <div class="card-body">
+      <div class="row"><button id="ip-check">🔍 確認する</button></div>
+      <div class="result-box" id="ip-out"></div>
+    </div>
+  </div>
+
+  <footer>⚡ BENRI BOX — All-in-One Tools</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
